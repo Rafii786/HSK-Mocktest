@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MandarinPulse — HSK Exam Simulator</title>
+  <title>MandarinPulse — HSK 1 (Chapters 1–4) Exam Simulator</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -120,7 +120,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       width: 100%;
       margin: 24px auto;
       padding: 0 16px;
@@ -214,7 +214,7 @@
 
     .exam-grid {
       display: grid;
-      grid-template-columns: 1fr 260px;
+      grid-template-columns: 1fr 270px;
       gap: 20px;
       align-items: start;
     }
@@ -564,29 +564,29 @@
 
 <header>
   <div class="brand">
-    <span class="brand-badge">HSK 1 • CH 1–3</span>
+    <span class="brand-badge">HSK 1 • CH 1–4</span>
     <h1>MandarinPulse — HSK Exam Simulator</h1>
   </div>
   <div class="controls">
-    <button id="pinyinToggle" class="toggle-btn active" onclick="togglePinyin()">Pinyin: ON</button>
-    <div id="timerBox" class="timer-box hidden">⏱ <span id="timerText">18:00</span></div>
+    <button id="pinyinToggle" class="toggle-btn active" type="button" onclick="togglePinyin()">Pinyin: ON</button>
+    <div id="timerBox" class="timer-box hidden">⏱ <span id="timerText">25:00</span></div>
   </div>
 </header>
 
 <div class="container">
   <div id="startScreen" class="card">
-    <div class="intro-title">HSK 1 (Chapters 1–3) Official Style Mock Test</div>
+    <div class="intro-title">HSK 1 (Chapters 1–4) Balanced Mock Test</div>
     <p class="intro-sub">
-      Yeh mock test asli HSK computer-based exam ke pattern par banaya gaya hai. Is mein <strong>听力 (Listening)</strong> aur <strong>阅读 (Reading)</strong> donon sections shamil hain, aur Pinyin by default ON hai.
+      Yeh mock test <strong>Chapters 1–4</strong> (Greetings, Names/Nationality, Daily Life, aur <strong>喜欢 / 想 / 吃 / 喝 / 汉语</strong>) par mabni hai. Difficulty <strong>medium (balanced)</strong> rakhi gayi hai—na bilkul bachon wala aasan, na bohot mushkil.
     </p>
     <div class="exam-specs">
       <div class="spec-item">
         <div class="spec-label">听力 Listening Section</div>
-        <div class="spec-value">8 Questions (100 Pts)</div>
+        <div class="spec-value">12 Questions (100 Pts)</div>
       </div>
       <div class="spec-item">
         <div class="spec-label">阅读 Reading Section</div>
-        <div class="spec-value">8 Questions (100 Pts)</div>
+        <div class="spec-value">12 Questions (100 Pts)</div>
       </div>
       <div class="spec-item">
         <div class="spec-label">Passing Score</div>
@@ -594,17 +594,17 @@
       </div>
       <div class="spec-item">
         <div class="spec-label">Exam Duration</div>
-        <div class="spec-value">18 Minutes</div>
+        <div class="spec-value">25 Minutes</div>
       </div>
     </div>
-    <button id="startExamBtn" class="btn-primary" type="button" onclick="startExam()">Start HSK Mock Exam →</button>
+    <button id="startExamBtn" class="btn-primary" type="button" onclick="startExam()">Start HSK Ch 1–4 Exam →</button>
   </div>
 
   <div id="examScreen" class="exam-grid hidden">
     <div class="card">
       <div id="sectionBadge" class="section-pill">听力 • Listening Section</div>
       <div class="q-header">
-        <div id="qCounter" class="q-num">Question 1 of 16</div>
+        <div id="qCounter" class="q-num">Question 1 of 24</div>
         <button id="flagBtn" class="flag-btn" type="button" onclick="toggleFlag()">🚩 Flag Question</button>
       </div>
 
@@ -631,9 +631,9 @@
 
     <div class="card nav-panel">
       <h3>Question Navigator</h3>
-      <div class="nav-group-label">听力 Listening (1–8)</div>
+      <div class="nav-group-label">听力 Listening (1–12)</div>
       <div id="navListening" class="nav-grid"></div>
-      <div class="nav-group-label">阅读 Reading (9–16)</div>
+      <div class="nav-group-label">阅读 Reading (13–24)</div>
       <div id="navReading" class="nav-grid"></div>
       <button class="btn-primary" type="button" style="width:100%; justify-content:center; margin-top:18px; background:#059669;" onclick="submitExam()">Submit Exam</button>
     </div>
@@ -642,7 +642,7 @@
   <div id="resultScreen" class="card hidden">
     <div class="score-banner">
       <div>
-        <div style="font-size:13px; text-transform:uppercase; opacity:0.8; font-weight:700;">Official HSK Score Report</div>
+        <div style="font-size:13px; text-transform:uppercase; opacity:0.8; font-weight:700;">Official HSK Score Report (Ch 1–4)</div>
         <div id="totalScoreText" class="total-score">0 / 200</div>
         <div id="passBadge" class="pass-badge pass">PASSED</div>
       </div>
@@ -669,276 +669,401 @@
 
 <script>
 const QUESTIONS = [
+  // LISTENING (1-12)
   {
     id: 1,
     section: "listening",
-    part: "听力 Part 1 • Statement vs. Scene Verification",
-    instruction: "Audio sunein aur dekhein ke neeche diya gaya scene audio se match karta hai ya nahi.",
-    audioLines: [
-      { speaker: "女", zh: "您好！请问，您叫什么名字？", py: "Nín hǎo! Qǐngwèn, nín jiào shénme míngzi?" }
-    ],
-    zh: "Scene: Aik student apne ustad (teacher) se adab se unka naam pooch raha hai.",
-    py: "Polite greeting using 您 (nín) + asking name",
+    part: "听力 Part 1 • Ch 1–4 Scene Match",
+    instruction: "Audio sunein aur dekhein ke scene match karta hai ya nahi.",
+    audioLines: [{ speaker: "女", zh: "你好，我喜欢喝茶。", py: "Nǐ hǎo, wǒ xǐhuan hē chá." }],
+    zh: "Scene: Larki ko chai (tea) peena pasand hai.",
+    py: "喜欢喝茶 = likes drinking tea",
     options: [
-      { zh: "对 (Duì) — True / Match", py: "Audio aur scene bilkul match karte hain" },
-      { zh: "错 (Cuò) — False / Mismatch", py: "Audio aur scene match nahi karte" }
+      { zh: "对 (Duì)", py: "Match karta hai" },
+      { zh: "错 (Cuò)", py: "Match nahi karta" }
     ],
     correct: 0,
-    rationale: "Audio mein '您好' (Nín hǎo — adab se salam) aur '您叫什么名字？' (Aap ka naam kya hai?) bola gaya hai, jo ustad ya baray shakhs se baat karne ka bilkul sahi tareeqa hai."
+    rationale: "'喜欢喝茶' ka matlab hai chai peena pasand hai, is liye scene bilkul sahi hai."
   },
   {
     id: 2,
     section: "listening",
-    part: "听力 Part 1 • Statement vs. Scene Verification",
-    instruction: "Audio sunein aur tasdeeq karein ke neeche likhi baat sahi hai ya ghalat.",
-    audioLines: [
-      { speaker: "男", zh: "我是中国人，我不是美国人。", py: "Wǒ shì Zhōngguórén, wǒ bú shì Měiguórén." }
-    ],
-    zh: "Scene: Bolne wala shakhs America (美国) ka rehne wala hai.",
-    py: "Speaker says he is NOT American (不是美国人)",
+    part: "听力 Part 1 • Ch 1–4 Scene Match",
+    instruction: "Audio sunein aur dekhein ke scene match karta hai ya nahi.",
+    audioLines: [{ speaker: "男", zh: "我想吃米饭，不想喝水。", py: "Wǒ xiǎng chī mǐfàn, bù xiǎng hē shuǐ." }],
+    zh: "Scene: Larka is waqt paani peena chahta hai.",
+    py: "不想喝水 = does not want to drink water",
     options: [
-      { zh: "对 (Duì) — True / Match", py: "Statement sahi hai" },
-      { zh: "错 (Cuò) — False / Mismatch", py: "Statement ghalat hai" }
+      { zh: "对 (Duì)", py: "Match karta hai" },
+      { zh: "错 (Cuò)", py: "Match nahi karta" }
     ],
     correct: 1,
-    rationale: "Audio mein woh wazeh kehta hai '我是中国人，我不是美国人' (Main Chinese hoon, main American nahi hoon). Is liye scene ghalat (错) hai."
+    rationale: "Woh kehta hai '不想喝水' (paani nahi peena chahta), balkay '想吃米饭' (chawal khana chahta hai). Is liye 错."
   },
   {
     id: 3,
     section: "listening",
-    part: "听力 Part 2 • Short Dialogue Comprehension",
-    instruction: "Do logon ki guftagu sunein aur sawal ka sahi jawab chunein.",
-    audioLines: [
-      { speaker: "男", zh: "对不起！", py: "Duìbuqǐ!" },
-      { speaker: "女", zh: "没关系。", py: "Méi guānxi." }
-    ],
-    zh: "问：女的是什么意思？",
-    py: "Wèn: Nǚ de shì shénme yìsi? (Larki ke jawab ka kya matlab hai?)",
+    part: "听力 Part 1 • Ch 1–4 Scene Match",
+    instruction: "Audio sunein aur dekhein ke scene match karta hai ya nahi.",
+    audioLines: [{ speaker: "女", zh: "她学习汉语，我也学习汉语。", py: "Tā xuéxí Hànyǔ, wǒ yě xuéxí Hànyǔ." }],
+    zh: "Scene: Donon larkiyan Chinese (汉语) seekh rahi hain.",
+    py: "学习汉语 = studying Chinese",
     options: [
-      { zh: "她不客气", py: "Tā bú kèqi (Woh shukriya ka jawab de rahi hai)" },
-      { zh: "她原谅了男的", py: "Tā yuánliàng le nán de (Koi baat nahi / Maaf kiya)" },
-      { zh: "她叫没关系", py: "Tā jiào Méi guānxi (Uska naam Mei Guanxi hai)" }
+      { zh: "对 (Duì)", py: "Match karta hai" },
+      { zh: "错 (Cuò)", py: "Match nahi karta" }
     ],
-    correct: 1,
-    rationale: "'对不起' (Duìbuqǐ) ka matlab 'Maaf kijiye' hota hai, aur is ka standard jawab '没关系' (Méi guānxi — Koi baat nahi) hota hai. '不客气' sirf '谢谢' ke jawab mein aata hai."
+    correct: 0,
+    rationale: "'学习汉语' ka matlab Chinese seekhna hai aur '也' (yě) ka matlab bhi hai."
   },
   {
     id: 4,
     section: "listening",
-    part: "听力 Part 2 • Short Dialogue Comprehension",
-    instruction: "Guftagu sunein aur maloom karein ke larki kaun hai.",
-    audioLines: [
-      { speaker: "男", zh: "你是老师吗？", py: "Nǐ shì lǎoshī ma?" },
-      { speaker: "女", zh: "我不是老师，我是学生。", py: "Wǒ bú shì lǎoshī, wǒ shì xuésheng." }
-    ],
-    zh: "问：女的是谁？",
-    py: "Wèn: Nǚ de shì shéi? (Larki kaun hai?)",
+    part: "听力 Part 1 • Ch 1–4 Scene Match",
+    instruction: "Audio sunein aur dekhein ke scene match karta hai ya nahi.",
+    audioLines: [{ speaker: "男", zh: "我不是老师，我是学生。", py: "Wǒ bú shì lǎoshī, wǒ shì xuésheng." }],
+    zh: "Scene: Speaker aik school/university ka teacher hai.",
+    py: "不是老师，是学生 = not a teacher, is a student",
     options: [
-      { zh: "老师", py: "lǎoshī (Teacher)" },
-      { zh: "学生", py: "xuésheng (Student)" },
-      { zh: "中国人", py: "Zhōngguórén (Chinese person)" }
+      { zh: "对 (Duì)", py: "Match karta hai" },
+      { zh: "错 (Cuò)", py: "Match nahi karta" }
     ],
     correct: 1,
-    rationale: "Larki kehti hai '我不是老师，我是学生' (Main teacher nahi hoon, main student hoon). HSK listening mein aksar pehle negative trap ('不是老师') bol kar phir asal jawab ('是学生') diya jata hai."
+    rationale: "Woh wazeh kehta hai ke woh teacher nahi balkay student hai."
   },
   {
     id: 5,
     section: "listening",
-    part: "听力 Part 3 • Dialogue & Inference",
-    instruction: "Guftagu sunein aur sahi natija (option) muntakhib karein.",
+    part: "听力 Part 2 • Short Dialogue",
+    instruction: "Guftagu sunein aur sawal ka sahi jawab chunein.",
     audioLines: [
-      { speaker: "女", zh: "你好！你叫什么名字？", py: "Nǐ hǎo! Nǐ jiào shénme míngzi?" },
-      { speaker: "男", zh: "我叫大卫。你呢？", py: "Wǒ jiào Dàwèi. Nǐ ne?" },
-      { speaker: "女", zh: "我叫李月。", py: "Wǒ jiào Lǐ Yuè." }
+      { speaker: "男", zh: "你喜欢吃什么？", py: "Nǐ xǐhuan chī shénme?" },
+      { speaker: "女", zh: "我喜欢吃菜。", py: "Wǒ xǐhuan chī cài." }
     ],
-    zh: "问：男的叫什么名字？",
-    py: "Wèn: Nán de jiào shénme míngzi? (Larke ka naam kya hai?)",
+    zh: "问：女的喜欢吃什么？",
+    py: "Larki ko kya khana pasand hai?",
     options: [
-      { zh: "李月", py: "Lǐ Yuè" },
-      { zh: "大卫", py: "Dàwèi (David)" },
-      { zh: "老师", py: "Lǎoshī" }
+      { zh: "茶", py: "chá (tea)" },
+      { zh: "菜", py: "cài (dishes / vegetables)" },
+      { zh: "水", py: "shuǐ (water)" }
     ],
     correct: 1,
-    rationale: "Larka (男) kehta hai '我叫大卫' (Mera naam Dawei/David hai), jabke larki (女) ka naam Li Yue (李月) hai. Sawal mein '男的' (larke) ka naam poochha gaya hai."
+    rationale: "Larki ka jawab '我喜欢吃菜' hai, is liye 菜 sahi option hai."
   },
   {
     id: 6,
     section: "listening",
-    part: "听力 Part 3 • Dialogue & Inference",
-    instruction: "Guftagu sunein aur larki ki nationality (mulk) batayein.",
+    part: "听力 Part 2 • Short Dialogue",
+    instruction: "Guftagu sunein aur sawal ka sahi jawab chunein.",
     audioLines: [
-      { speaker: "男", zh: "李月，你是哪国人？", py: "Lǐ Yuè, nǐ shì nǎ guó rén?" },
-      { speaker: "女", zh: "我是中国人。你呢？", py: "Wǒ shì Zhōngguórén. Nǐ ne?" },
-      { speaker: "男", zh: "我是美国人。", py: "Wǒ shì Měiguórén." }
+      { speaker: "女", zh: "对不起，我迟到了。", py: "Duìbuqǐ, wǒ chídào le." },
+      { speaker: "男", zh: "没关系，请坐。", py: "Méi guānxi, qǐng zuò." }
     ],
-    zh: "问：李月是哪国人？",
-    py: "Wèn: Lǐ Yuè shì nǎ guó rén? (Li Yue kis mulk ki hain?)",
+    zh: "问：男的说了什么？",
+    py: "Larke ne kya kaha?",
     options: [
-      { zh: "美国人", py: "Měiguórén (American)" },
-      { zh: "中国人", py: "Zhōngguórén (Chinese)" },
-      { zh: "哪国人", py: "Nǎ guó rén (Which country)" }
+      { zh: "不客气", py: "bú kèqi" },
+      { zh: "没关系", py: "méi guānxi" },
+      { zh: "再见", py: "zàijiàn" }
     ],
     correct: 1,
-    rationale: "Li Yue jawab deti hain '我是中国人' (Main Chinese hoon). Larka American (美国人) hai, lekin sawal Li Yue ke bare mein hai."
+    rationale: "Maafi ('对不起') ke jawab mein '没关系' bola gaya hai."
   },
   {
     id: 7,
     section: "listening",
-    part: "听力 Part 3 • Dialogue & Inference",
-    instruction: "Guftagu sunein aur sahi jawab chunein.",
+    part: "听力 Part 2 • Short Dialogue",
+    instruction: "Guftagu sunein aur sawal ka sahi jawab chunein.",
     audioLines: [
-      { speaker: "男", zh: "谢谢你！", py: "Xièxie nǐ!" },
-      { speaker: "女", zh: "不客气！再见！", py: "Bú kèqi! Zàijiàn!" }
+      { speaker: "男", zh: "你是哪国人？", py: "Nǐ shì nǎ guó rén?" },
+      { speaker: "女", zh: "我是美国人。你呢？", py: "Wǒ shì Měiguórén. Nǐ ne?" }
     ],
-    zh: "问：他们现在要做什么？",
-    py: "Wèn: Tāmen xiànzài yào zuò shénme? (Woh ab kya karne lage hain?)",
+    zh: "问：女的是哪国人？",
+    py: "Larki kis mulk ki hain?",
     options: [
-      { zh: "说再见（离开）", py: "Shuō zàijiàn (Alvida keh kar ja rahe hain)" },
-      { zh: "问名字", py: "Wèn míngzi (Naam pooch rahe hain)" },
-      { zh: "说对不起", py: "Shuō duìbuqǐ (Maafi maang rahe hain)" }
+      { zh: "中国人", py: "Zhōngguórén" },
+      { zh: "美国人", py: "Měiguórén" },
+      { zh: "老师", py: "lǎoshī" }
     ],
-    correct: 0,
-    rationale: "Guftagu ke aakhir mein '再见' (Zàijiàn — Goodbye) kaha gaya hai, jis ka matlab hai woh ab rukhsat ho rahe hain."
+    correct: 1,
+    rationale: "Larki kehti hain '我是美国人' (American)."
   },
   {
     id: 8,
     section: "listening",
-    part: "听力 Part 3 • Dialogue & Inference",
-    instruction: "Guftagu sunein aur dekhein ke larka teacher hai ya nahi.",
+    part: "听力 Part 2 • Short Dialogue",
+    instruction: "Guftagu sunein aur sawal ka sahi jawab chunein.",
     audioLines: [
-      { speaker: "女", zh: "王老师，您好！", py: "Wáng lǎoshī, nín hǎo!" },
-      { speaker: "男", zh: "你好！你是学生吗？", py: "Nǐ hǎo! Nǐ shì xuésheng ma?" },
-      { speaker: "女", zh: "是，我是学生。", py: "Shì, wǒ shì xuésheng." }
+      { speaker: "女", zh: "你想喝茶还是喝水？", py: "Nǐ xiǎng hē chá háishi hē shuǐ?" },
+      { speaker: "男", zh: "我想喝茶。", py: "Wǒ xiǎng hē chá." }
     ],
-    zh: "问：男的是谁？",
-    py: "Wèn: Nán de shì shéi? (Larka/Mard kaun hai?)",
+    zh: "问：男的想喝什么？",
+    py: "Larka kya peena chahta hai?",
     options: [
-      { zh: "王老师", py: "Wáng lǎoshī (Teacher Wang)" },
-      { zh: "学生", py: "xuésheng (Student)" },
-      { zh: "美国人", py: "Měiguórén (American)" }
+      { zh: "茶", py: "chá" },
+      { zh: "米饭", py: "mǐfàn" },
+      { zh: "菜", py: "cài" }
     ],
     correct: 0,
-    rationale: "Larki ne unhein '王老师' (Teacher Wang) keh kar mukhatib kiya hai, is liye woh Teacher Wang hain."
+    rationale: "Larke ka jawab '我想喝茶' hai."
   },
   {
     id: 9,
-    section: "reading",
-    part: "阅读 Part 1 • Character & Visual Trap",
-    instruction: "Khaali jagah (____) mein sawaliya lafz (Which) bharein.",
-    zh: "你是 ____ 国人？",
-    py: "Nǐ shì ____ guó rén?",
-    options: [
-      { zh: "哪", py: "nǎ (which — munh wala radical 口)" },
-      { zh: "那", py: "nà (that — baghair 口 radical ke)" },
-      { zh: "什么", py: "shénme (what)" }
+    section: "listening",
+    part: "听力 Part 3 • Dialogue Inference",
+    instruction: "Guftagu sunein aur sahi jawab chunein.",
+    audioLines: [
+      { speaker: "男", zh: "你好，我叫大卫。", py: "Nǐ hǎo, wǒ jiào Dàwèi." },
+      { speaker: "女", zh: "你好，大卫。我叫李月。", py: "Nǐ hǎo, Dàwèi. Wǒ jiào Lǐ Yuè." }
     ],
-    correct: 0,
-    rationale: "HSK ka mashhoor character trap: '哪' (nǎ, left side par 口 radical) ka matlab 'kaunsa / which' hota hai, jabke '那' (nà) ka matlab 'woh / that' hota hai. Mulk poochhne ke liye '哪国人' aata hai."
+    zh: "问：女的叫什么名字？",
+    py: "Larki ka naam kya hai?",
+    options: [
+      { zh: "大卫", py: "Dàwèi" },
+      { zh: "李月", py: "Lǐ Yuè" },
+      { zh: "王老师", py: "Wáng lǎoshī" }
+    ],
+    correct: 1,
+    rationale: "Larki ka naam 李月 (Lǐ Yuè) hai."
   },
   {
     id: 10,
-    section: "reading",
-    part: "阅读 Part 1 • Character & Visual Trap",
-    instruction: "Is jumle mein 'insan / person' ke liye sahi character chunein.",
-    zh: "他不是中国 ____ 。",
-    py: "Tā bú shì Zhōngguó ____ .",
-    options: [
-      { zh: "入", py: "rù (enter — dahina stroke upar se jura hua)" },
-      { zh: "人", py: "rén (person — baya stroke upar, dahina neeche)" },
-      { zh: "八", py: "bā (eight — dono strokes alag)" }
+    section: "listening",
+    part: "听力 Part 3 • Dialogue Inference",
+    instruction: "Guftagu sunein aur sahi jawab chunein.",
+    audioLines: [
+      { speaker: "女", zh: "你学习什么？", py: "Nǐ xuéxí shénme?" },
+      { speaker: "男", zh: "我学习汉语，也喜欢看书。", py: "Wǒ xuéxí Hànyǔ, yě xǐhuan kàn shū." }
     ],
-    correct: 1,
-    rationale: "'人' (rén) ka matlab insan/person hai. '入' (rù — dakhil hona) aur '八' (bā — 8) dikhne mein milte julte hain lekin bilkul alag alfaaz hain."
+    zh: "问：男的喜欢做什么？",
+    py: "Larke ko kya karna pasand hai?",
+    options: [
+      { zh: "看书", py: "kàn shū (parhna / book read karna)" },
+      { zh: "喝茶", py: "hē chá" },
+      { zh: "吃米饭", py: "chī mǐfàn" }
+    ],
+    correct: 0,
+    rationale: "Us ne kaha '喜欢看书' (kitab parhna pasand hai)."
   },
   {
     id: 11,
-    section: "reading",
-    part: "阅读 Part 2 • Grammar & Tone Sandhi",
-    instruction: "'是' (shì) se pehle '不' (bù) ki sahi tone aur character chunein.",
-    zh: "我 ____ 老师，我是学生。",
-    py: "Wǒ ____ lǎoshī, wǒ shì xuésheng.",
+    section: "listening",
+    part: "听力 Part 3 • Dialogue Inference",
+    instruction: "Guftagu sunein aur sahi jawab chunein.",
+    audioLines: [
+      { speaker: "男", zh: "谢谢你！", py: "Xièxie nǐ!" },
+      { speaker: "女", zh: "不客气，再见！", py: "Bú kèqi, zàijiàn!" }
+    ],
+    zh: "问：他们现在要做什么？",
+    py: "Woh ab kya kar rahe hain?",
     options: [
-      { zh: "不是 (bú shì)", py: "4th tone se pehle 不 badal kar 2nd tone bú ban jata hai" },
-      { zh: "不是 (bù shì)", py: "4th tone par hi rehta hai" },
-      { zh: "没是 (méi shì)", py: "是 ke saath 没 lagta hai" }
+      { zh: "说再见", py: "Alvida keh rahe hain" },
+      { zh: "吃午饭", py: "Khana kha rahe hain" },
+      { zh: "问名字", py: "Naam pooch rahe hain" }
     ],
     correct: 0,
-    rationale: "HSK 1 Chapter 3 ka ahem rule: Jab '不' (bù, 4th tone) ke foran baad koi aur 4th tone aaye (jaise 是 shì), to '不' ki tone badal kar 2nd tone 'bú' ho jati hai (不是 bú shì). Aur '是' ke saath kabhi '没' nahi lagta."
+    rationale: "Aakhir mein '再见' kaha gaya hai."
   },
   {
     id: 12,
-    section: "reading",
-    part: "阅读 Part 2 • Grammar Trap (吗 Rule)",
-    instruction: "In mein se kaunsa jumla grammar ke lihaz se BILKUL SAHI hai?",
-    zh: "Sahi sawaliya jumla chunein (Aap ka naam kya hai?):",
-    py: "Choose the grammatically correct question:",
-    options: [
-      { zh: "你叫什么名字吗？", py: "Nǐ jiào shénme míngzi ma?" },
-      { zh: "你叫什么名字？", py: "Nǐ jiào shénme míngzi?" },
-      { zh: "你是叫什么名字？", py: "Nǐ shì jiào shénme míngzi?" }
+    section: "listening",
+    part: "听力 Part 3 • Dialogue Inference",
+    instruction: "Guftagu sunein aur sahi jawab chunein.",
+    audioLines: [
+      { speaker: "女", zh: "王老师，您好！", py: "Wáng lǎoshī, nín hǎo!" },
+      { speaker: "男", zh: "你好，你是学生吗？", py: "Nǐ hǎo, nǐ shì xuésheng ma?" },
+      { speaker: "女", zh: "是，我学习汉语。", py: "Shì, wǒ xuéxí Hànyǔ." }
     ],
-    correct: 1,
-    rationale: "Jab jumle mein pehle se sawaliya lafz '什么' (shénme) ya '哪' (nǎ) maujood ho, to aakhir mein kabhi '吗' (ma) nahi lagaya jata. Is liye '你叫什么名字？' sahi hai."
+    zh: "问：男的是谁？",
+    py: "Mard kaun hai?",
+    options: [
+      { zh: "王老师", py: "Teacher Wang" },
+      { zh: "学生", py: "Student" },
+      { zh: "大卫", py: "David" }
+    ],
+    correct: 0,
+    rationale: "Larki ne unhein '王老师' keh kar bulaya hai."
   },
+
+  // READING (13-24)
   {
     id: 13,
     section: "reading",
-    part: "阅读 Part 2 • Surname (姓) vs Full Name (叫)",
-    instruction: "Kisi ka sirf khandani naam (surname) poochhne ke liye sahi lafz chunein.",
-    zh: "请问，您贵 ____ ？",
-    py: "Qǐngwèn, nín guì ____ ?",
+    part: "阅读 Part 1 • Vocabulary in Context",
+    instruction: "Khaali jagah mein sahi verb bharein.",
+    zh: "我喜欢 ____ 茶。",
+    py: "Wǒ xǐhuan ____ chá.",
     options: [
-      { zh: "姓", py: "xìng (surname / family name)" },
-      { zh: "叫", py: "jiào (to be called)" },
-      { zh: "名字", py: "míngzi (full name / given name)" }
+      { zh: "吃", py: "chī (khana)" },
+      { zh: "喝", py: "hē (peena)" },
+      { zh: "看", py: "kàn (dekhna)" }
     ],
-    correct: 0,
-    rationale: "Adab se kisi ka surname poochhne ke liye '您贵姓？' (Nín guì xìng?) bola jata hai. '贵' (guì) sirf '姓' ke saath aata hai, '叫' ya '名字' ke saath nahi."
+    correct: 1,
+    rationale: "Chai (茶) peene ki cheez hai, is liye '喝' (hē) aata hai."
   },
   {
     id: 14,
     section: "reading",
-    part: "阅读 Part 3 • Dialogue Matching",
-    instruction: "Pehle jumle ka sabse munasib jawab chunein.",
-    zh: "A: 谢谢你们！\nB: ________",
-    py: "A: Xièxie nǐmen! — B: ________",
+    part: "阅读 Part 1 • Vocabulary in Context",
+    instruction: "Khaali jagah mein sahi object bharein.",
+    zh: "他想吃 ____ 。",
+    py: "Tā xiǎng chī ____ .",
     options: [
-      { zh: "不客气！", py: "Bú kèqi! (You're welcome!)" },
-      { zh: "没关系！", py: "Méi guānxi! (It doesn't matter!)" },
-      { zh: "我叫李月。", py: "Wǒ jiào Lǐ Yuè. (My name is Li Yue.)" }
+      { zh: "米饭", py: "mǐfàn (chawal / rice)" },
+      { zh: "水", py: "shuǐ (paani)" },
+      { zh: "名字", py: "míngzi (naam)" }
     ],
     correct: 0,
-    rationale: "'谢谢' (Shukriya) ka jawab hamesha '不客气' (Bú kèqi) hota hai. '没关系' sirf maafi ('对不起') ke jawab mein bola jata hai."
+    rationale: "'吃' ke saath '米饭' (chawal) fit aata hai."
   },
   {
     id: 15,
     section: "reading",
-    part: "阅读 Part 3 • Particle 呢 (ne) Usage",
-    instruction: "Guftagu mukammal karne ke liye khaali jagah pur karein.",
-    zh: "A: 我是学生，你 ____ ？\nB: 我也是学生。",
-    py: "A: Wǒ shì xuésheng, nǐ ____ ? — B: Wǒ yě shì xuésheng.",
+    part: "阅读 Part 1 • Character Check",
+    instruction: "Sahi question word chunein.",
+    zh: "你是 ____ 国人？",
+    py: "Nǐ shì ____ guó rén?",
     options: [
-      { zh: "吗", py: "ma (haan/na wala sawal)" },
-      { zh: "呢", py: "ne (aur tum? / what about you?)" },
-      { zh: "什么", py: "shénme (kya)" }
+      { zh: "哪", py: "nǎ (kaunsa)" },
+      { zh: "那", py: "nà (woh)" },
+      { zh: "谁", py: "shéi (kaun)" }
     ],
-    correct: 1,
-    rationale: "Jab ek baat keh kar wohi sawal samne wale par wapas daalna ho ('Main student hoon, aur tum?'), to '你呢？' (Nǐ ne?) istemal hota hai."
+    correct: 0,
+    rationale: "Mulk poochhne ke liye '哪国人' istemal hota hai."
   },
   {
     id: 16,
     section: "reading",
-    part: "阅读 Part 3 • Tone Sandhi Rule (你好)",
-    instruction: "Pinyin pronunciation rule ke mutabiq sahi bayan chunein.",
-    zh: "“你好” (nǐ + hǎo) ko bolte waqt Pinyin ki tones kaise parhi jati hain?",
-    py: "How are the tones of 你好 pronounced in spoken Mandarin?",
+    part: "阅读 Part 1 • Ch 4 Verb Check",
+    instruction: "Khaali jagah mein sahi word bharein.",
+    zh: "我想学习 ____ 。",
+    py: "Wǒ xiǎng xuéxí ____ .",
     options: [
-      { zh: "ní hǎo (2nd tone + 3rd tone)", py: "Pehli 3rd tone badal kar 2nd tone ho jati hai" },
-      { zh: "nǐ hǎo (3rd tone + 3rd tone)", py: "Dono 3rd tone hi boli jati hain" },
-      { zh: "nì hǎo (4th tone + 3rd tone)", py: "Pehli tone 4th ban jati hai" }
+      { zh: "汉语", py: "Hànyǔ (Chinese language)" },
+      { zh: "老师", py: "lǎoshī (teacher)" },
+      { zh: "客气", py: "kèqi (polite)" }
     ],
     correct: 0,
-    rationale: "Mandarin ka bunyadi rule: Jab do 3rd tones aik saath aayein (nǐ + hǎo), to pehle lafz ki tone bolne mein 2nd tone (ní hǎo) ban jati hai, halanke likhne mein 3rd tone hi likhi jati hai."
+    rationale: "'学习汉语' ka matlab Chinese zaban seekhna hai."
+  },
+  {
+    id: 17,
+    section: "reading",
+    part: "阅读 Part 2 • Grammar (想 vs 喜欢)",
+    instruction: "Jumle ke mutabiq sahi choice chunein.",
+    zh: "我 ____ 吃米饭，现在饿了。",
+    py: "Wǒ ____ chī mǐfàn, xiànzài è le.",
+    options: [
+      { zh: "想", py: "xiǎng (abhi chahta hoon)" },
+      { zh: "是", py: "shì (hai)" },
+      { zh: "哪", py: "nǎ (kaunsa)" }
+    ],
+    correct: 0,
+    rationale: "Kisi waqt kuch karne ki khwahish ke liye '想' aata hai."
+  },
+  {
+    id: 18,
+    section: "reading",
+    part: "阅读 Part 2 • Grammar (不 Rule)",
+    instruction: "Sahi negative form chunein.",
+    zh: "我 ____ 老师，我是学生。",
+    py: "Wǒ ____ lǎoshī, wǒ shì xuésheng.",
+    options: [
+      { zh: "不是", py: "bú shì" },
+      { zh: "没是", py: "méi shì" },
+      { zh: "不叫", py: "bú jiào" }
+    ],
+    correct: 0,
+    rationale: "'是' ki nafi '不是' hoti hai."
+  },
+  {
+    id: 19,
+    section: "reading",
+    part: "阅读 Part 2 • Grammar (吗 Rule)",
+    instruction: "Sahi sawaliya jumla chunein.",
+    zh: "Kaunsa jumla sahi hai?",
+    py: "Choose the correct question:",
+    options: [
+      { zh: "你叫什么名字？", py: "Nǐ jiào shénme míngzi?" },
+      { zh: "你叫什么名字吗？", py: "Nǐ jiào shénme míngzi ma?" },
+      { zh: "你是叫什么名字？", py: "Nǐ shì jiào shénme míngzi?" }
+    ],
+    correct: 0,
+    rationale: "Jab '什么' ho to aakhir mein '吗' nahi aata."
+  },
+  {
+    id: 20,
+    section: "reading",
+    part: "阅读 Part 2 • Particle 也",
+    instruction: "Khaali jagah pur karein.",
+    zh: "她喜欢喝茶，我 ____ 喜欢喝茶。",
+    py: "Tā xǐhuan hē chá, wǒ ____ xǐhuan hē chá.",
+    options: [
+      { zh: "也", py: "yě (bhi)" },
+      { zh: "吗", py: "ma" },
+      { zh: "谁", py: "shéi" }
+    ],
+    correct: 0,
+    rationale: "'也' (bhi) verb se pehle lagta hai."
+  },
+  {
+    id: 21,
+    section: "reading",
+    part: "阅读 Part 3 • Dialogue Reply",
+    instruction: "Sahi jawab chunein.",
+    zh: "A: 谢谢你！\nB: ________",
+    py: "A: Xièxie nǐ! — B: ________",
+    options: [
+      { zh: "不客气！", py: "Bú kèqi!" },
+      { zh: "没关系！", py: "Méi guānxi!" },
+      { zh: "我叫李月。", py: "Wǒ jiào Lǐ Yuè." }
+    ],
+    correct: 0,
+    rationale: "'谢谢' ka jawab '不客气' hota hai."
+  },
+  {
+    id: 22,
+    section: "reading",
+    part: "阅读 Part 3 • Dialogue Reply",
+    instruction: "Khaali jagah pur karein.",
+    zh: "A: 你想吃什么？\nB: 我想吃 ____ 。",
+    py: "A: Nǐ xiǎng chī shénme? — B: Wǒ xiǎng chī ____ .",
+    options: [
+      { zh: "米饭", py: "mǐfàn" },
+      { zh: "茶", py: "chá" },
+      { zh: "再见", py: "zàijiàn" }
+    ],
+    correct: 0,
+    rationale: "Khane ('吃') ke jawab mein '米饭' sahi hai."
+  },
+  {
+    id: 23,
+    section: "reading",
+    part: "阅读 Part 3 • Particle 呢",
+    instruction: "Khaali jagah pur karein.",
+    zh: "A: 我喜欢喝水，你 ____ ？\nB: 我也喜欢。",
+    py: "A: Wǒ xǐhuan hē shuǐ, nǐ ____ ? — B: Wǒ yě xǐhuan.",
+    options: [
+      { zh: "呢", py: "ne (aur tum?)" },
+      { zh: "吗", py: "ma" },
+      { zh: "什么", py: "shénme" }
+    ],
+    correct: 0,
+    rationale: "Wohi sawal wapas poochhne ke liye '呢' aata hai."
+  },
+  {
+    id: 24,
+    section: "reading",
+    part: "阅读 Part 3 • Tone Sandhi",
+    instruction: "Sahi pronunciation chunein.",
+    zh: "“你好” (nǐ + hǎo) bolne mein kaise sunai deta hai?",
+    py: "Spoken tone of 你好:",
+    options: [
+      { zh: "ní hǎo (2nd + 3rd)", py: "Pehli 3rd tone 2nd ban jati hai" },
+      { zh: "nǐ hǎo (3rd + 3rd)", py: "Dono 3rd rehti hain" },
+      { zh: "nì hǎo (4th + 3rd)", py: "Pehli 4th ban jati hai" }
+    ],
+    correct: 0,
+    rationale: "Do 3rd tones aik saath aayein to pehli 2nd tone ban jati hai."
   }
 ];
 
@@ -946,7 +1071,7 @@ let currentIdx = 0;
 let userAnswers = new Array(QUESTIONS.length).fill(null);
 let flagged = new Array(QUESTIONS.length).fill(false);
 let pinyinOn = true;
-let timerSeconds = 18 * 60;
+let timerSeconds = 25 * 60;
 let timerInterval = null;
 let scriptVisible = false;
 
@@ -979,7 +1104,7 @@ function startTimer() {
     const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
     const secs = String(timerSeconds % 60).padStart(2, "0");
     document.getElementById("timerText").textContent = `${mins}:${secs}`;
-    if (timerSeconds <= 120) {
+    if (timerSeconds <= 180) {
       document.getElementById("timerBox").classList.add("low");
     }
   }, 1000);
@@ -1170,8 +1295,8 @@ function submitExam() {
     }
   });
 
-  const listenScore = Math.round((listenCorrect / 8) * 100);
-  const readScore = Math.round((readCorrect / 8) * 100);
+  const listenScore = Math.round((listenCorrect / 12) * 100);
+  const readScore = Math.round((readCorrect / 12) * 100);
   const totalScore = listenScore + readScore;
   const passed = totalScore >= 120;
 
@@ -1227,19 +1352,12 @@ function restartExam() {
   currentIdx = 0;
   userAnswers = new Array(QUESTIONS.length).fill(null);
   flagged = new Array(QUESTIONS.length).fill(false);
-  timerSeconds = 18 * 60;
-  document.getElementById("timerText").textContent = "18:00";
+  timerSeconds = 25 * 60;
+  document.getElementById("timerText").textContent = "25:00";
   document.getElementById("timerBox").classList.remove("low");
   document.getElementById("resultScreen").classList.add("hidden");
   startExam();
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-  const startBtn = document.getElementById("startExamBtn");
-  if (startBtn && !startBtn.onclick) {
-    startBtn.addEventListener("click", startExam);
-  }
-});
 </script>
 </body>
 </html>
